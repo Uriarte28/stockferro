@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Nuevo movimiento - StockFerro</title>
+</head>
+<body>
+  <h1>Registrar movimiento</h1>
+
+  {% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% for categoria, texto in mensajes %}
+      <p><strong>{{ texto }}</strong></p>
+    {% endfor %}
+  {% endwith %}
+
+  <form method="post">
+    <p>
+      <label>Producto
+        <select name="producto_id" required>
+          {% for p in productos %}
+          <option value="{{ p.id }}">{{ p.codigo }} - {{ p.nombre }} (stock: {{ p.stock_actual }})</option>
+          {% endfor %}
+        </select>
+      </label>
+    </p>
+    <p>
+      <label>Tipo
+        <select name="tipo" required>
+          <option value="ENTRADA">Entrada (compra)</option>
+          <option value="SALIDA">Salida (venta)</option>
+        </select>
+      </label>
+    </p>
+    <p>
+      <label>Cantidad
+        <input type="number" name="cantidad" min="1" required>
+      </label>
+    </p>
+    <p>
+      <label>Proveedor (solo para entradas)
+        <select name="proveedor_id">
+          <option value="">-- ninguno --</option>
+          {% for pr in proveedores %}
+          <option value="{{ pr.id }}">{{ pr.nombre }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </p>
+    <button type="submit">Registrar</button>
+  </form>
+
+  <p><a href="{{ url_for('productos') }}">Ver productos</a></p>
+</body>
+</html>
